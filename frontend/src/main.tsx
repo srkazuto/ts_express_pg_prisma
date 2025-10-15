@@ -1,0 +1,19 @@
+import { StrictMode } from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./routes/router";
+import NavBar from "./components/navbar";
+
+// PrimeReact CSS
+import "primereact/resources/themes/lara-dark-teal/theme.css";
+import "primereact/resources/primereact.min.css";
+import "primeicons/primeicons.css";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <NavBar />
+      <AppRoutes />
+    </BrowserRouter>
+  </StrictMode>
+);

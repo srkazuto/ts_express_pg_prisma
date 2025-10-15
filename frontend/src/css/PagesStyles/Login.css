@@ -1,0 +1,197 @@
+/* Contenedor principal centrado */
+.form-login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a1f 100%);
+  padding: 20px;
+}
+
+/* Caja del formulario */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  background: rgba(25, 25, 35, 0.95);
+  border-radius: 25px;
+  padding: 50px 40px;
+  min-width: 500px;
+  min-height: 400px;
+  box-shadow: 0 0 40px rgba(0, 136, 255, 0.25);
+  border: 1px solid rgba(0, 136, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.login-form:hover {
+  box-shadow: 0 0 50px rgba(0, 136, 255, 0.35);
+}
+
+.login-form h1 {
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #00aaff;
+}
+
+/* FloatLabel */
+.p-float-label {
+  display: block;
+  margin-bottom: 40px; /* Más espacio para que no se interponga */
+}
+
+/* InputText y Password */
+.p-inputtext,
+.p-password-input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background: #1f1f29;
+  border: 1px solid #2e2e3a;
+  color: #e6e6e6;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.p-inputtext:focus,
+.p-password-input:focus {
+  border-color: #00aaff;
+  box-shadow: 0 0 8px rgba(0, 170, 255, 0.4);
+}
+
+/* FloatLabel texto */
+.p-float-label label {
+  color: #bbb;
+  pointer-events: none;
+  font-weight: 400;
+  transition: all 0.2s ease;
+}
+
+.p-inputwrapper-focus label,
+.p-inputwrapper-filled label {
+  top: -10px;
+  left: 10px;
+  font-size: 0.85rem;
+  color: #00aaff;
+  font-weight: 500;
+}
+
+/* Botón */
+.p-button-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  width: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00aaff, #0077ff);
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  padding: 15px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 20px rgba(0, 136, 255, 0.3);
+}
+
+.p-button-login:hover {
+  background: linear-gradient(135deg, #00bbff, #0099ff);
+  box-shadow: 0 0 30px rgba(0, 170, 255, 0.5);
+  transform: scale(1.03);
+}
+
+/* Error message */
+.login-form p {
+  margin-bottom: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Spinner full screen */
+.loading-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a1f 100%);
+  color: #00aaff;
+  z-index: 9999;
+}
+
+.loading-container h1 {
+  margin-top: 20px;
+  font-size: 3rem;
+  letter-spacing: 2px;
+}
+
+.loading-spinner {
+  border: 10px solid #1f1f29;
+  border-top: 10px solid #00aaff;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+/* Tablets grandes */
+@media (max-width: 992px) {
+  .login-form {
+    min-width: 400px;
+    padding: 40px 30px;
+  }
+}
+
+/* Tablets y móviles grandes */
+@media (max-width: 768px) {
+  .login-form {
+    min-width: 320px;
+    padding: 35px 25px;
+  }
+  .login-form h1 {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+  }
+  .p-inputtext,
+  .p-password-input {
+    font-size: 0.95rem;
+    padding: 12px;
+  }
+  .p-button-login {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .login-form {
+    width: 90%;
+    padding: 30px 20px;
+    min-height: 350px;
+  }
+  .login-form h1 {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+  .p-inputtext,
+  .p-password-input {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+  .p-button-login {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}

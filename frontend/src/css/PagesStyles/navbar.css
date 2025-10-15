@@ -1,0 +1,120 @@
+/* === NAV CONTENEDOR === */
+.nav-container {
+  background: linear-gradient(135deg, rgba(0, 119, 255, 0.1), #0077ff);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between; /* izquierda/derecha */
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 119, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 20px;
+}
+
+/* Efecto animado en el fondo */
+.nav-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(0, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  animation: shimmer 6s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* === FLEX PARA LINKS === */
+.nav-left {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-right {
+  display: flex;
+  gap: 10px;
+}
+
+/* === LINKS === */
+.nav-link {
+  position: relative;
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  font-size: 1rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #ff0;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ff0;
+  transform: translateY(-3px);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* === EFECTO ACTIVO === */
+.nav-link.active {
+  color: #00e6e6;
+  font-weight: 600;
+}
+
+/* Botón Logout */
+.nav-right .p-button {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav-right .p-button:hover {
+  transform: scale(1.05);
+}
+
+/* === CONTENIDO DE LA PÁGINA === */
+.page-content {
+  display: block;
+  box-sizing: border-box;
+  padding: 40px;
+  color: #fff;
+  animation: fadeIn 0.6s ease;
+}
+
+/* Animación de entrada del contenido */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
